@@ -12,7 +12,7 @@ The `pyri-example-plugin` package contains three example plugin types:
 * `pyri.plugins.blockly`
 * `pyri.plugins.webui_server`
 
-See https://github.com/pyri-project/pyri-core/blob/master/doc/plugin_development.md for more information on plugin development.
+See https://github.com/pyri-project/pyri-core/blob/master/pyri-core/doc/plugin_development.md for more information on plugin development.
 
 ## Acknowledgment
 
