@@ -1,11 +1,15 @@
-# Generated for all PyRI packages: keep the workflows of the packages the same
 name: CI
 
 on:
   push:
   pull_request:
 
+env:
+  # The branch of pyri-core to test with: the branch of the same name if pyri-core has one, otherwise master
+  BRANCH: ${{ github.head_ref || github.ref_name }}
+
 jobs:
+  # The example plugin with the pyri-core packages: every module imports, and the tests pass
   test:
     strategy:
       fail-fast: false
@@ -20,24 +24,21 @@ jobs:
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
-    - name: Check out the PyRI packages this one needs
+    - name: Check out pyri-core
       shell: bash
-      env:
-        OWNER: ${{ github.repository_owner }}
-        BRANCH: ${{ github.head_ref || github.ref_name }}
       run: |
-        # The same branch from the same owner if it exists (so a branch is tested with the matching branches of the
-        # other packages), otherwise the default branch of pyri-project
-        for dep in pyri-common pyri-sandbox pyri-core; do
-          git clone -q --depth 1 --branch "$BRANCH" "https://github.com/$OWNER/$dep" "$dep" 2>/dev/null \
-            || git clone -q --depth 1 --branch "$BRANCH" "https://github.com/pyri-project/$dep" "$dep" 2>/dev/null \
-            || git clone -q --depth 1 "https://github.com/pyri-project/$dep" "$dep"
-          echo "$dep: $(git -C "$dep" rev-parse --abbrev-ref HEAD) $(git -C "$dep" log -1 --format='%h %s')"
-        done
+        git clone -q --depth 1 --branch "$BRANCH" https://github.com/pyri-project/pyri-core pyri-core 2>/dev/null \
+          || git clone -q --depth 1 https://github.com/pyri-project/pyri-core pyri-core
+        echo "pyri-core: $(git -C pyri-core rev-parse --abbrev-ref HEAD) $(git -C pyri-core log -1 --format='%h %s')"
     - name: Install
       shell: bash
-      run: python -m pip install ./pyri-common ./pyri-sandbox ./pyri-core "./pyri-example-plugin[test]" pytest
-    - name: Test
+      run: >
+        python -m pip install pytest
+        ./pyri-core/pyri-common ./pyri-core/pyri-variable-storage ./pyri-core/pyri-device-manager
+        ./pyri-core/pyri-devices-states ./pyri-core/pyri-sandbox ./pyri-core/pyri-program-master
+        ./pyri-core/pyri-webui-resources ./pyri-core/pyri-webui-server ./pyri-core/pyri-core
+        "./pyri-example-plugin[test]"
+    - name: Import and test
       shell: bash
       working-directory: pyri-example-plugin
-      run: python -m pytest -v test
+      run: python .github/scripts/check_packages.py .
