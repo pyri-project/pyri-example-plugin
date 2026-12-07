@@ -2,8 +2,7 @@ from pyri.sandbox.util import run_blockly_compile_test
 
 
 def test_blockly_compiler_print2():
-    print2_blockly_json = \
-"""
+    print2_blockly_json = """
 {
   "blocks": {
     "languageVersion": 0,

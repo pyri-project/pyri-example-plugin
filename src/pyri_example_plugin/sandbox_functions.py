@@ -2,6 +2,7 @@ from pyri.plugins.sandbox_functions import PyriSandboxFunctionsPluginFactory
 from pyri.sandbox_context import PyriSandboxContext
 import numpy as np
 
+
 def text_print2(text):
     PyriSandboxContext.print_func("print2 function called!")
     PyriSandboxContext.print_func(text)
