@@ -36,8 +36,9 @@ def example_cell_greeting(name: str):
 
 
 @procedure
-def greet(name: str, times: int):
-    """Print the greeting a number of times. The result is NOBODY when the name is empty."""
+def greet(name: str = "world", times: int = 1):
+    """Print the greeting a number of times. The result is NOBODY when the name is empty. The default values let it
+    run without arguments, as it does from the procedure list or as a program step."""
     if not name:
         proc_result_set("NOBODY")
         return

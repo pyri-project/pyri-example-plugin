@@ -14,4 +14,6 @@ def test_example_user_module():
             greet.func("arm", 2)
             greet.func("", 1)
             assert PyriSandboxContext.proc_last_result == "NOBODY"
-    assert printed == ["Hello, arm!", "Hello, arm!"]
+            greet.func()
+        assert greet.required_count == 0
+    assert printed == ["Hello, arm!", "Hello, arm!", "Hello, world!"]
