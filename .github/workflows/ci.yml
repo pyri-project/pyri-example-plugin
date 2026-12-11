@@ -48,6 +48,11 @@ jobs:
         git clone -q --depth 1 --branch "$BRANCH" https://github.com/pyri-project/pyri-core pyri-core 2>/dev/null \
           || git clone -q --depth 1 https://github.com/pyri-project/pyri-core pyri-core
         echo "pyri-core: $(git -C pyri-core rev-parse --abbrev-ref HEAD) $(git -C pyri-core log -1 --format='%h %s')"
+    # robotraconteur-json (needed by pyri-variable-storage) isn't on PyPI yet: install it from git until it is
+    - name: Install robotraconteur-json
+      run: >
+        python -m pip install
+        "robotraconteur-json @ git+https://github.com/robotraconteur/robotraconteur_json_python@6a2fc68ef73b95c95ec47214f37fd4c45bb189bd"
     - name: Install
       shell: bash
       run: >
